@@ -31,3 +31,13 @@ Users & Permissions plugin → Roles → Public**.
 
 The REST endpoint is `GET http://localhost:1337/api/blogs`. CORS allows the
 Vite origin `http://localhost:5173`; change `FRONTEND_URL` in `.env` if needed.
+
+## Railway deployment
+
+The backend must connect to a reachable MySQL service; `localhost` inside the
+Railway app container is not the database. In the backend service's Railway
+variables, reference the MySQL service's `MYSQLHOST`, `MYSQLPORT`,
+`MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variables. The database
+config accepts these names directly, or the existing `DATABASE_HOST`,
+`DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USERNAME`, and
+`DATABASE_PASSWORD` names. If both are set, `DATABASE_*` takes precedence.

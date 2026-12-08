@@ -20,11 +20,11 @@ module.exports = ({ env }) => {
     mysql: {
       client: 'mysql',
       connection: {
-        host: env('DATABASE_HOST', 'localhost'),
-        port: env.int('DATABASE_PORT', 3306),
-        database: env('DATABASE_NAME', 'strapi'),
-        user: env('DATABASE_USERNAME', 'strapi'),
-        password: env('DATABASE_PASSWORD', 'strapi'),
+        host: env('DATABASE_HOST', env('MYSQLHOST', 'localhost')),
+        port: env.int('DATABASE_PORT', env.int('MYSQLPORT', 3306)),
+        database: env('DATABASE_NAME', env('MYSQLDATABASE', 'strapi')),
+        user: env('DATABASE_USERNAME', env('MYSQLUSER', 'strapi')),
+        password: env('DATABASE_PASSWORD', env('MYSQLPASSWORD', 'strapi')),
         ssl: env.bool('DATABASE_SSL', false) && {
           key: env('DATABASE_SSL_KEY', undefined),
           cert: env('DATABASE_SSL_CERT', undefined),
