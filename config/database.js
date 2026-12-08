@@ -14,12 +14,13 @@ module.exports = ({ env }) => {
 
   // An empty DATABASE_FILENAME would resolve to the app root, so it falls back to the default file
   const sqliteFilename = env('DATABASE_FILENAME', '');
+  const mysqlUrl = env('DATABASE_URL', env('MYSQL_URL', ''));
 
   /** @type {Record<Core.Config.Database.ClientKind, Core.Config.Database['connection']>} */
   const connections = {
     mysql: {
       client: 'mysql',
-      connection: {
+      connection: mysqlUrl || {
         host: env('MYSQLHOST', env('DATABASE_HOST', 'localhost')),
         port: env.int('MYSQLPORT', env.int('DATABASE_PORT', 3306)),
         database: env('MYSQLDATABASE', env('DATABASE_NAME', 'strapi')),
