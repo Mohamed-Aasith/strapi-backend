@@ -40,4 +40,5 @@ variables, reference the MySQL service's `MYSQLHOST`, `MYSQLPORT`,
 `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variables. The database
 config accepts these names directly, or the existing `DATABASE_HOST`,
 `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USERNAME`, and
-`DATABASE_PASSWORD` names. If both are set, `DATABASE_*` takes precedence.
+`DATABASE_PASSWORD` names. Railway's `MYSQL*` variables take precedence when
+both sets are present.
