@@ -19,6 +19,7 @@ module.exports = ({ env }) => {
     ? (() => {
         const url = new URL(mysqlUrl);
         const database = decodeURIComponent(url.pathname.slice(1));
+        console.log('DB target:', url.hostname, url.port || 3306);
 
         if (url.protocol !== 'mysql:' || !url.hostname || !database) {
           throw new Error('MySQL connection URL must include a mysql:// host and database.');
